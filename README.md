@@ -273,6 +273,7 @@ characters/<角色>/
 | `characters/kozue` | 乙宗梢（102 期畢業一年，音大聲樂科一年級剛結束；時間點同綴理） | persona、lore 01–03（卡片語音、回憶卡還沒做） |
 | `characters/ginko` | 百生吟子（103 期畢業後、106 期入學前，即將升三年級的 106 期部長） | persona、lore 01–03（卡片語音、回憶卡還沒做） |
 | `characters/kaho` | 日野下花帆（剛從蓮之空畢業，即將上大學） | persona、lore 01–03（卡片語音、回憶卡還沒做） |
+| `characters/rurino` | 大沢瑠璃乃（剛從蓮之空畢業，不念大學、準備出發旅行） | persona、lore 01–04、歌曲卡（With×MEETS 回憶卡還沒做） |
 
 ## 5. 修改人設與固定訊息
 
