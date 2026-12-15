@@ -341,3 +341,37 @@ def test_bundled_kaho_meets_cards():
     assert m.search("最後のWith×MEETS")[0].title == "2026-03-28『日野下花帆、最後のWith×MEETSだよ！』"
     assert m.search("雙胞胎 妹妹 雙黃蛋")[0].title == "2024-04-08『入学1年記念雑談！』"
     assert m.search("さざなみちゃん 吉他")[0].title == "2026-01-19『かほとるりでおしゃべり配信！』"
+
+
+def test_bundled_rurino_loads():
+    """瑠璃乃：lore 01–04（卡片語音已整理進 04）（2026-11-23）。"""
+    from bot.lore import Lore
+    from bot.persona import Persona
+    from bot.replies import Replies
+
+    d = ROOT / "characters/rurino"
+    c = Config.from_env({"CHARACTER_DIR": str(d)})
+    assert c.bot_display_name == "瑠璃乃" and "大沢瑠璃乃" in c.bot_aliases
+    assert "自稱「ルリ」" in Persona(c.persona_path).text
+    assert Replies(c.replies_path).warnings == []
+    lore = Lore(c.lore_dir)
+    assert lore.warnings == []
+    assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
+                          "04_日常與小事.md"]
+    assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
+    for junk in ("〔", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
+                 "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "琉璃"):
+        assert junk not in lore.text, junk
+
+
+def test_bundled_rurino_song_cards():
+    from bot.memories import Memories
+
+    m = Memories(ROOT / "characters/rurino/memories")
+    assert m.warnings == [] and len(m.cards) > 200
+    text = "\n".join(c.text for c in m.cards)
+    # 歌曲卡是以瑠璃乃的角度產生的，不能殘留其他角色版的標記
+    assert "瑠璃乃有唱" in text and "花帆有唱" not in text and "小鈴有唱" not in text
+    assert m.search("瑠璃乃 唱過 哪些歌")[0].title == "歌單：瑠璃乃唱過的歌（總覽）"
+    assert m.search("Colorfulness")[0].title == "歌曲『Colorfulness』"
+
