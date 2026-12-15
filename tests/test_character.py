@@ -375,3 +375,38 @@ def test_bundled_rurino_song_cards():
     assert m.search("瑠璃乃 唱過 哪些歌")[0].title == "歌單：瑠璃乃唱過的歌（總覽）"
     assert m.search("Colorfulness")[0].title == "歌曲『Colorfulness』"
 
+
+def test_bundled_hime_loads():
+    """姬芽（2026-11-23）：lore 01–04（卡片語音），With×MEETS 回憶卡還沒做。"""
+    from bot.lore import Lore
+    from bot.persona import Persona
+    from bot.replies import Replies
+
+    c = Config.from_env({"CHARACTER_DIR": str(ROOT / "characters/hime")})
+    assert c.bot_display_name == "姬芽" and "安養寺姬芽" in c.bot_aliases
+    persona = Persona(c.persona_path).text
+    assert "自稱「我」" in persona
+    assert "姫" not in persona  # 中文敘述只用「姬」
+    assert Replies(c.replies_path).warnings == []
+    lore = Lore(c.lore_dir)
+    assert lore.warnings == []
+    assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
+                          "04_日常與小事.md"]
+    assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
+    for junk in ("〔", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
+                 "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "卡［"):
+        assert junk not in lore.text, junk
+
+
+def test_bundled_hime_song_cards():
+    from bot.memories import Memories
+
+    m = Memories(ROOT / "characters/hime/memories")
+    assert m.warnings == [] and len(m.cards) > 200
+    text = "\n".join(c.text for c in m.cards)
+    # 歌曲卡是以姬芽的角度產生的，不能殘留其他角色版的標記
+    assert "姬芽有唱" in text and "小鈴有唱" not in text and "吟子有唱" not in text
+    assert m.search("姬芽 唱過 哪些歌")[0].title == "歌單：姬芽唱過的歌（總覽）"
+    assert m.search("ハートにQ")[0].title == "歌曲『ハートにQ』"
+    # 維基看不出來的作詞者：卡片語音說『ハートにQ』的歌詞是姬芽寫的
+    assert "歌詞是姬芽寫的" in m.search("ハートにQ")[0].text
