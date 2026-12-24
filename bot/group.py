@@ -149,9 +149,19 @@ def load_member(key: str, svc: ChatService) -> Member:
                   tuple(dict.fromkeys(n for n in names if n)), svc, str(data.get("group_profile", "")).strip())
 
 
+# 名字只有一個字的成員（泉、慈、梢）會被常用詞誤中，比對前先遮掉。
+# 「慈愛」「梢頭」不列：「慈愛吃什麼」「梢頭髮」是在說本人
+NOT_NAMES = re.compile(r"[溫温礦矿噴喷甘冷清山湧涌黃黄]泉|泉[水源]|慈[祥悲]|慈善(?!良)|慈母(?!親)|仁慈|[末樹枝眉]梢")
+
+
+def mask_words(text: str) -> str:
+    """把含有成員單字名的常用詞換成等長的空白，位置不變。"""
+    return NOT_NAMES.sub(lambda m: "\u3000" * len(m.group()), text)
+
+
 def find_mentions(text: str, members: list[Member]) -> list[Member]:
     """文字裡點到名的成員，依第一次出現的位置排序。"""
-    low = text.casefold()
+    low = mask_words(text).casefold()
     found = []
     for m in members:
         hits = [low.find(n.casefold()) for n in m.names]
@@ -182,9 +192,10 @@ def drop_member_lines(narration: str, room: list[Member]) -> str:
         s = sentence.strip()
         if not s:
             continue
-        clauses = [c.strip() for c in re.split(r"[，、；]|——", s)]
+        masked = mask_words(s)
+        clauses = [c.strip() for c in re.split(r"[，、；]|——", masked)]
         starts = any(re.match(re.escape(n) + r"(?!的)", c) for c in clauses for m in room for n in m.names)
-        speaks = any(re.search(re.escape(n) + r"[^。！？]{0,12}[「『:：]", s) for m in room for n in m.names)
+        speaks = any(re.search(re.escape(n) + r"[^。！？]{0,12}[「『:：]", masked) for m in room for n in m.names)
         if not starts and not speaks:
             kept.append(s)
     return "".join(kept)

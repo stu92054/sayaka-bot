@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from bot.chat import ChatService
-from bot.group import GroupChat, GroupError, Member, find_mentions, load_member, strip_other_speakers
+from bot.group import GroupChat, GroupError, Member, drop_member_lines, find_mentions, load_member, strip_other_speakers
 from bot.history import HistoryManager
 from bot.llm import LLMClient
 from bot.persona import Persona
@@ -58,6 +58,16 @@ def test_find_mentions_keeps_order_and_uses_call_names(group):
     assert [m.key for m in find_mentions("すず和さや覺得呢？", room)] == ["kosuzu", "sayaka"]
     assert [m.key for m in find_mentions("綴理學姊早安", room)] == ["tsuzuri"]
     assert find_mentions("大家好", room) == []
+
+
+def test_single_character_names_are_not_found_inside_common_words():
+    room = [Member(k, n, "#000", (n,), None) for k, n in (("izumi", "泉"), ("megumi", "慈"), ("kozue", "梢"))]
+    for text in ("週末想去泡溫泉", "買瓶礦泉水", "她很慈祥", "慈善活動", "末梢神經", "樹梢上有雪"):
+        assert find_mentions(text, room) == [], text
+    for text, key in (("泉早安", "izumi"), ("想跟泉去泡溫泉", "izumi"), ("慈愛吃什麼", "megumi"), ("慈善良嗎", "megumi"),
+                      ("慈母親是誰", "megumi"), ("梢頭髮好漂亮", "kozue")):
+        assert [m.key for m in find_mentions(text, room)] == [key], text
+    assert drop_member_lines("泉水從石縫流出來。泉走了過去。", room) == "泉水從石縫流出來。"
 
 
 def test_strip_other_speakers_cuts_lines_written_for_others():
