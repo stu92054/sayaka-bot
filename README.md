@@ -276,6 +276,7 @@ characters/<角色>/
 | `characters/megumi` | 藤島慈（102 期畢業一年，在加州當藝人；時間點同梢、綴理） | persona、lore 01–04、歌曲卡（With×MEETS 回憶卡還沒做） |
 | `characters/rurino` | 大沢瑠璃乃（剛從蓮之空畢業，不念大學、準備出發旅行） | persona、lore 01–04、歌曲卡（With×MEETS 回憶卡還沒做） |
 | `characters/hime` | 安養寺姬芽（103 期畢業後、106 期入學前，即將升三年級；106 期みらくらぱーく！只剩她一人） | persona、lore 01–04、歌曲卡（With×MEETS 回憶卡還沒做） |
+| `characters/seras` | セラス 柳田 リリエンフェルト（103 期畢業後、106 期入學前，即將升二年級；Edel Note 已結束，106 期加入 DOLLCHESTRA） | persona、lore 01–04（歌曲卡、With×MEETS 回憶卡還沒做） |
 
 ## 5. 修改人設與固定訊息
 
