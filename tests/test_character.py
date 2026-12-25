@@ -85,7 +85,7 @@ def test_bundled_kozue_loads():
 
 
 def test_bundled_megumi_loads():
-    """慈（2026-11-23）：lore 01–04（卡片語音 04；With×MEETS 05 還沒做）。"""
+    """慈（2026-12-25）：lore 01–05；With×MEETS 回憶卡還缺 28 場。"""
     from bot.lore import Lore
     from bot.persona import Persona
     from bot.replies import Replies
@@ -97,7 +97,7 @@ def test_bundled_megumi_loads():
     lore = Lore(c.lore_dir)
     assert lore.warnings == []
     assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
-                          "04_日常與小事.md"]
+                          "04_日常與小事.md", "05_With×MEETS.md"]
     assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
     for junk in ("〔", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
                  "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "（直播）", "直播、20"):
@@ -344,7 +344,7 @@ def test_bundled_kaho_meets_cards():
 
 
 def test_bundled_rurino_loads():
-    """瑠璃乃：lore 01–04（卡片語音已整理進 04）（2026-11-23）。"""
+    """瑠璃乃（2026-12-25）：lore 01–05；With×MEETS 回憶卡還缺 41 場。"""
     from bot.lore import Lore
     from bot.persona import Persona
     from bot.replies import Replies
@@ -357,7 +357,7 @@ def test_bundled_rurino_loads():
     lore = Lore(c.lore_dir)
     assert lore.warnings == []
     assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
-                          "04_日常與小事.md"]
+                          "04_日常與小事.md", "05_With×MEETS.md"]
     assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
     for junk in ("〔", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
                  "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "琉璃"):
@@ -377,7 +377,7 @@ def test_bundled_rurino_song_cards():
 
 
 def test_bundled_hime_loads():
-    """姬芽（2026-11-23）：lore 01–04（卡片語音），With×MEETS 回憶卡還沒做。"""
+    """姬芽（2026-12-25）：lore 01–05；With×MEETS 回憶卡還缺 26 場。"""
     from bot.lore import Lore
     from bot.persona import Persona
     from bot.replies import Replies
@@ -391,7 +391,7 @@ def test_bundled_hime_loads():
     lore = Lore(c.lore_dir)
     assert lore.warnings == []
     assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
-                          "04_日常與小事.md"]
+                          "04_日常與小事.md", "05_With×MEETS.md"]
     assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
     for junk in ("〔", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
                  "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "卡［"):
@@ -413,7 +413,7 @@ def test_bundled_hime_song_cards():
 
 
 def test_bundled_izumi_loads():
-    """泉（2026-12-24）：lore 01–04，歌曲卡與 With×MEETS 回憶卡還沒做。"""
+    """泉（2026-12-25）：lore 01–05、歌曲卡、With×MEETS 回憶卡。"""
     from bot.lore import Lore
     from bot.persona import Persona
     from bot.replies import Replies
@@ -427,7 +427,7 @@ def test_bundled_izumi_loads():
     lore = Lore(c.lore_dir)
     assert lore.warnings == []
     assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
-                          "04_日常與小事.md"]
+                          "04_日常與小事.md", "05_With×MEETS.md"]
     assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
     for junk in ("〔", "〕", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
                  "待核對", "未核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "卡［"):
@@ -435,7 +435,7 @@ def test_bundled_izumi_loads():
 
 
 def test_bundled_seras_loads():
-    """セラス（2026-12-24）：lore 01–04（卡片語音），歌曲卡與 With×MEETS 回憶卡還沒做。"""
+    """セラス（2026-12-25）：lore 01–05、歌曲卡、With×MEETS 回憶卡。"""
     import re
 
     from bot.lore import Lore
@@ -454,7 +454,7 @@ def test_bundled_seras_loads():
     lore = Lore(c.lore_dir)
     assert lore.warnings == []
     assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
-                          "04_日常與小事.md"]
+                          "04_日常與小事.md", "05_With×MEETS.md"]
     assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
     for junk in ("〔", "〕", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
                  "待核對", "待補", "待使用者", "BD 特典", "入場者特典", "蓮ノート", "`", "卡［"):
@@ -463,7 +463,7 @@ def test_bundled_seras_loads():
 
 
 def test_bundled_sachi_loads():
-    """沙知（2026-12-25）：lore 01–03，回憶卡還沒做。"""
+    """沙知（2026-12-25）：lore 01–03、歌曲卡；直播只出場一次，沒有回憶卡。"""
     import re
 
     from bot.lore import Lore
@@ -486,3 +486,53 @@ def test_bundled_sachi_loads():
                  "OCR", "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "卡［", "小說", "Playoff"):
         assert junk not in lore.text, junk
     assert not re.search(r"10[1-5]-\d+-\d+", lore.text)  # 節數要轉成「（103 期 13 話）」
+
+
+def test_bundled_edel_memories():
+    """泉、セラス的歌曲卡與 With×MEETS 回憶卡（2026-12-25，Claude 讀筆記寫的）。"""
+    import re
+
+    from bot.memories import Memories
+
+    for key, name, count in (("izumi", "泉", 32), ("seras", "セラス", 34)):
+        m = Memories(ROOT / f"characters/{key}/memories")
+        assert m.warnings == []
+        meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
+        assert len(meets) == count
+        text = "\n".join(c.text for c in m.cards)
+        assert f"{name}有唱" in text and "小鈴有唱" not in text
+        # 筆記的聽錯：瑞河→水川、院友→イトコ（表親）
+        body = "\n".join(c.text for c in meets)
+        assert not re.search(r"水川|表親|イトコ|Edelstein|\[\d+:\d\d\]", body)
+        assert m.search(f"{name} 唱過 哪些歌")[0].title == f"歌單：{name}唱過的歌（總覽）"
+
+
+def test_bundled_sachi_song_cards():
+    """沙知 101、102 期唱過的歌不在維基的演唱欄，卡片要寫出來，不能說她沒唱。"""
+    from bot.memories import Memories
+
+    m = Memories(ROOT / "characters/sachi/memories")
+    assert m.warnings == []
+    text = "\n".join(c.text for c in m.cards)
+    assert "（沙知沒有唱）" not in text
+    for q in ("Sparkly Spot", "Dream Believers"):  # 搜到的可能是 104、105 期的新版，也要寫她唱過原曲
+        cards = [c for c in m.search(q) if c.title.startswith(f"歌曲『{q}")]
+        assert cards and all("沙知唱過：" in c.text for c in cards), q
+    assert m.search("沙知 唱過 哪些歌")[0].title == "歌單：沙知唱過的歌（總覽）"
+
+
+def test_bundled_mirapa_meets_cards():
+    """みらぱ的 With×MEETS 回憶卡（2026-12-25，Claude 讀筆記寫的）；還沒有筆記的場次不在內。"""
+    import re
+
+    from bot.memories import Memories
+
+    for key, count in (("hime", 60), ("rurino", 100), ("megumi", 61)):
+        m = Memories(ROOT / f"characters/{key}/memories")
+        assert m.warnings == []
+        meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
+        assert len(meets) == count
+        body = "\n".join(c.text for c in meets)
+        assert not re.search(r"水川|表親|イトコ|Edelstein|菱道祭|林道祭|\[\d+:\d\d\]", body)
+        # 2025-01-26 加賽宣布結果的不是沙知（使用者聽過確認）
+        assert not any("沙知" in c.text for c in meets if c.title.startswith("2025-01-26"))
