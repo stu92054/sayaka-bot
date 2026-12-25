@@ -131,7 +131,7 @@ def test_bundled_ginko_meets_cards():
 
     m = Memories(ROOT / "characters/ginko/memories")
     meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
-    assert len(meets) == 82  # 入學前的 103 期 Fes×LIVE 三場不收
+    assert len(meets) == 84  # 入學前的 103 期 Fes×LIVE 三場不收
     assert not any(c.text.startswith("103 期") for c in meets)
     # 內文的人名、歌名統一成原作寫法（Whisper 常把名字聽成「桃瀬銀子」）；關鍵詞行可以留別名供檢索
     body = "\n".join(l for c in meets for l in c.text.splitlines() if l.startswith("- "))
@@ -161,7 +161,7 @@ def test_bundled_tsuzuri_meets_cards():
 
     m = Memories(ROOT / "characters/tsuzuri/memories")
     meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
-    assert len(meets) == 110
+    assert len(meets) == 111
     text = "\n".join(c.text for c in meets)
     # 部室的雞玩偶統一寫成原作的「ぺきんだっく」；聽錯或觀眾的寫法只留在 aliases.txt
     assert "ぺきんだっく" in text and not re.search(r"ペキンダック|北京ダック|北京烤鴨|スケープゴート", text)
@@ -248,7 +248,7 @@ def test_bundled_kozue_meets_cards():
 
     m = Memories(ROOT / "characters/kozue/memories")
     meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
-    assert len(meets) == 93
+    assert len(meets) == 94
     text = "\n".join(c.text for c in meets)
     # 小隊名照原作寫；筆記裡的英文、音譯寫法與聽錯的曲名不能留下
     assert "スリーズブーケ" in text and not re.search(r"Cerise|斯里姿|斯莉姿|Mira-Cra|千変万花|幻妖夜行|Aurora Flare", text)
@@ -334,7 +334,7 @@ def test_bundled_kaho_meets_cards():
 
     m = Memories(ROOT / "characters/kaho/memories")
     meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
-    assert len(meets) == 164
+    assert len(meets) == 166
     text = "\n".join(c.text for c in meets)
     # 妹妹照原作寫「ふたば」「みのり」，瑠璃乃的姓寫「大沢」；聽錯的寫法只留在 aliases.txt
     assert "ふたば" in text and not re.search(r"雙葉|双葉|實里|美成|大澤|姫芽", text)
