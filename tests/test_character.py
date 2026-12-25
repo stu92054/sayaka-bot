@@ -85,7 +85,7 @@ def test_bundled_kozue_loads():
 
 
 def test_bundled_megumi_loads():
-    """慈（2026-11-23）：lore 01–04（卡片語音 04；With×MEETS 05 還沒做）。"""
+    """慈（2026-12-25）：lore 01–05；With×MEETS 回憶卡還缺 28 場。"""
     from bot.lore import Lore
     from bot.persona import Persona
     from bot.replies import Replies
@@ -97,7 +97,7 @@ def test_bundled_megumi_loads():
     lore = Lore(c.lore_dir)
     assert lore.warnings == []
     assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md",
-                          "04_日常與小事.md"]
+                          "04_日常與小事.md", "05_With×MEETS.md"]
     assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
     for junk in ("〔", "台本", "百科", "raw_", ".txt", "間章", "中集", "Starsness", "劇場版", "scripts/", "OCR",
                  "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "（直播）", "直播、20"):
@@ -527,7 +527,7 @@ def test_bundled_mirapa_meets_cards():
 
     from bot.memories import Memories
 
-    for key, count in (("hime", 60), ("rurino", 100)):
+    for key, count in (("hime", 60), ("rurino", 100), ("megumi", 61)):
         m = Memories(ROOT / f"characters/{key}/memories")
         assert m.warnings == []
         meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
