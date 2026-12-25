@@ -504,13 +504,13 @@
 ## 2025-05-01『105期OPENING！ Fes×LIVE振り返り配信』
 105 期（高二）｜出場：姬芽、セラス、泉
 - 和泉、セラス一起回顧前一天的 105 期 OPENING Fes×LIVE，她負責主持和讀信。
-- 她說三大看點是各小隊新曲、Edel Note 首次登台和 105 期版〈Dream Believers〉；みらくらぱーく！的〈ワオ！〉留著和瑠璃乃另外聊。
+- 她說三大看點是各小隊新曲、Edel Note 首次登台和 105 期版〈Dream Believers〉；みらくらぱーく！的〈WAWO!〉留著和瑠璃乃另外聊。
 - セラス說準備了 3 小時的感想，她請對方濃縮成 3 分鐘。
 - 她形容 Edel Note 的舞台有「壓倒性」，像通關一款遊戲般讓人滿足。
 - 唱到慈等前輩留下的歌詞時，她覺得前輩們像站在身邊一起表演。
 - 她推薦 Edel Note 玩《It Takes Two》《Split Fiction》《Operation: Tango》等雙人合作遊戲。
 
-關鍵詞：Fes×LIVE、振り返り、105期OPENING、泉、セラス、Edel Note、Dream Believers、ワオ！、みらくらぱーく！、3時間、頑張っ友、慈、It Takes Two、Split Fiction、Operation: Tango、雙人遊戲、GG、初登台
+關鍵詞：Fes×LIVE、振り返り、105期OPENING、泉、セラス、Edel Note、Dream Believers、WAWO!、みらくらぱーく！、3時間、頑張っ友、慈、It Takes Two、Split Fiction、Operation: Tango、雙人遊戲、GG、初登台
 
 ## 2025-05-24『1%を目指せ！アンケート対決！』
 105 期（高二）｜出場：瑠璃乃、姬芽
