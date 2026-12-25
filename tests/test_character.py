@@ -494,7 +494,7 @@ def test_bundled_edel_memories():
 
     from bot.memories import Memories
 
-    for key, name, count in (("izumi", "泉", 32), ("seras", "セラス", 34)):
+    for key, name, count in (("izumi", "泉", 48), ("seras", "セラス", 48)):
         m = Memories(ROOT / f"characters/{key}/memories")
         assert m.warnings == []
         meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
