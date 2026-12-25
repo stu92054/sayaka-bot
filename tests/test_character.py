@@ -460,3 +460,29 @@ def test_bundled_seras_loads():
                  "待核對", "待補", "待使用者", "BD 特典", "入場者特典", "蓮ノート", "`", "卡［"):
         assert junk not in lore.text, junk
     assert not re.search(r"10[45]-\d+-\d+", lore.text)  # 節數都換成「105 期 8 話」
+
+
+def test_bundled_sachi_loads():
+    """沙知（2026-12-25）：lore 01–03，回憶卡還沒做。"""
+    import re
+
+    from bot.lore import Lore
+    from bot.persona import Persona
+    from bot.replies import Replies
+
+    c = Config.from_env({"CHARACTER_DIR": str(ROOT / "characters/sachi")})
+    assert c.bot_display_name == "沙知" and "大賀美沙知" in c.bot_aliases
+    # 群組點名是子字串比對：單獨的「さち」會誤中「うさちゃん」
+    assert "さち" not in c.bot_aliases
+    persona = Persona(c.persona_path).text
+    assert "自稱「我」" in persona and "即將升大三" in persona
+    assert Replies(c.replies_path).warnings == []
+    lore = Lore(c.lore_dir)
+    assert lore.warnings == []
+    assert lore.files == ["共通_01_社團與成員.md", "01_個人設定.md", "02_人物關係.md", "03_重要事件時間線.md"]
+    assert 10_000 < len(lore.text) < 35_000  # 含共通 lore（約 2,400 字）
+    # 「百科」不列：她家裡有很多百科事典是正文內容，出處標記已由「〔」擋掉
+    for junk in ("〔", "台本", "raw_", ".txt", "間章", "中集", "閑話", "Starsness", "劇場版", "scripts/",
+                 "OCR", "待核對", "待補", "BD 特典", "入場者特典", "蓮ノート", "`", "卡［", "小說", "Playoff"):
+        assert junk not in lore.text, junk
+    assert not re.search(r"10[1-5]-\d+-\d+", lore.text)  # 節數要轉成「（103 期 13 話）」
