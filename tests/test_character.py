@@ -522,12 +522,12 @@ def test_bundled_sachi_song_cards():
 
 
 def test_bundled_mirapa_meets_cards():
-    """みらぱ的 With×MEETS 回憶卡（2026-12-25，Claude 讀筆記寫的）；還沒有筆記的場次不在內。"""
+    """みらぱ的 With×MEETS 回憶卡（2026-12-25，Claude 讀筆記寫的）；官方名單有她們出場的場次都有。"""
     import re
 
     from bot.memories import Memories
 
-    for key, count in (("hime", 86), ("rurino", 100), ("megumi", 89)):
+    for key, count in (("hime", 86), ("rurino", 141), ("megumi", 89)):
         m = Memories(ROOT / f"characters/{key}/memories")
         assert m.warnings == []
         meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
