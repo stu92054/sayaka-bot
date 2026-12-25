@@ -527,7 +527,7 @@ def test_bundled_mirapa_meets_cards():
 
     from bot.memories import Memories
 
-    for key, count in (("hime", 60), ("rurino", 100), ("megumi", 61)):
+    for key, count in (("hime", 86), ("rurino", 100), ("megumi", 61)):
         m = Memories(ROOT / f"characters/{key}/memories")
         assert m.warnings == []
         meets = [c for c in m.cards if re.match(r"\d{4}-\d{2}-\d{2}『", c.title)]
